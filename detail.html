@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — Intelligent Prompt Router</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Fraunces:wght@300;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">← PromptRouter</a>
+      <div class="nav-links">
+        <a href="#routing">Routing Logic</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#demo">Demo Plan</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="hero-tag">Technical Deep Dive</p>
+      <h1 class="hero-title">Under the hood.</h1>
+      <p class="hero-sub">Here's exactly how the routing engine thinks, what models it picks, and what the final demo will show judges.</p>
+    </div>
+  </section>
+
+  <!-- ROUTING LOGIC -->
+  <section class="section" id="routing">
+    <div class="container">
+      <p class="section-tag"></p>
+      <h2 class="section-title">How a prompt gets classified</h2>
+      <p class="section-body">
+        The classifier scores every incoming prompt across four dimensions before making a decision.
+        It starts as a rule-based system (fast, explainable) and can be upgraded with a trained ML model.
+      </p>
+
+      <div class="scoring-grid">
+        <div class="score-card">
+          <span class="score-icon">📏</span>
+          <h4>Token length</h4>
+          <p>Short prompts (under ~30 tokens) are almost always simple. Long ones often need more reasoning power.</p>
+        </div>
+        <div class="score-card">
+          <span class="score-icon">🔑</span>
+          <h4>Keyword signals</h4>
+          <p>Words like "explain", "what is", "define" → simple. "Implement", "optimize", "debug", "compare" → complex.</p>
+        </div>
+        <div class="score-card">
+          <span class="score-icon">🗂️</span>
+          <h4>Domain detection</h4>
+          <p>Code keywords route to a code-specialized model. Medical/legal terms flag for a more careful, capable model.</p>
+        </div>
+        <div class="score-card">
+          <span class="score-icon">❓</span>
+          <h4>Question type</h4>
+          <p>Factual lookup vs open-ended creative vs multi-step reasoning — each maps to a different model tier.</p>
+        </div>
+      </div>
+
+      <!-- ROUTING TABLE -->
+      <h3 class="table-heading">Model routing table</h3>
+      <div class="table-wrap">
+        <table class="routing-table">
+          <thead>
+            <tr>
+              <th>Task Type</th>
+              <th>Example Prompt</th>
+              <th>Model</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tier tier-fast">Simple Q&amp;A</span></td>
+              <td>"What's the capital of Japan?"</td>
+              <td>Titan Express / Llama 3 8B</td>
+              <td>Fast, cheap, perfectly capable</td>
+            </tr>
+            <tr>
+              <td><span class="tier tier-mid">Code Generation</span></td>
+              <td>"Write a binary search in Python"</td>
+              <td>Claude Haiku / Llama 3 70B</td>
+              <td>Code-tuned, balanced cost</td>
+            </tr>
+            <tr>
+              <td><span class="tier tier-mid">Creative Writing</span></td>
+              <td>"Write a short story about loss"</td>
+              <td>Mistral / Claude Haiku</td>
+              <td>Creative, fluent, mid-tier cost</td>
+            </tr>
+            <tr>
+              <td><span class="tier tier-hard">Complex Reasoning</span></td>
+              <td>"Analyze trade-offs of microservices vs monolith"</td>
+              <td>Claude Sonnet / Llama 3 70B</td>
+              <td>Needs depth and nuance</td>
+            </tr>
+            <tr>
+              <td><span class="tier tier-hard">Summarization</span></td>
+              <td>"Summarize this 5000-word document"</td>
+              <td>Claude Haiku</td>
+              <td>Long context, efficient model</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW DIAGRAM -->
+  <section class="section dark-section" id="flow">
+    <div class="container">
+      <p class="section-tag light"></p>
+      <h2 class="section-title light">What happens in the background</h2>
+      <div class="flow-diagram">
+        <div class="flow-node">User Prompt</div>
+        <div class="flow-line">↓</div>
+        <div class="flow-node highlight-node">Classifier<br><small>token count + keyword + domain</small></div>
+        <div class="flow-line">↓</div>
+        <div class="flow-branches">
+          <div class="branch">
+            <div class="flow-node small-node">Simple<br>Tier</div>
+            <div class="flow-line">↓</div>
+            <div class="flow-node model-node">Titan / Llama 8B</div>
+          </div>
+          <div class="branch">
+            <div class="flow-node small-node">Balanced<br>Tier</div>
+            <div class="flow-line">↓</div>
+            <div class="flow-node model-node">Claude Haiku / Mistral</div>
+          </div>
+          <div class="branch">
+            <div class="flow-node small-node">Complex<br>Tier</div>
+            <div class="flow-line">↓</div>
+            <div class="flow-node model-node">Claude Sonnet / Llama 70B</div>
+          </div>
+        </div>
+        <div class="flow-line">↓</div>
+        <div class="flow-node">Response + Cost Log</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="section" id="stack">
+    <div class="container">
+      <p class="section-tag"></p>
+      <h2 class="section-title">What we're building with</h2>
+
+      <div class="stack-list">
+        <div class="stack-item">
+          <div class="stack-left">
+            <span class="stack-name">Amazon Bedrock</span>
+            <span class="stack-badge aws">AWS</span>
+          </div>
+          <p>Unified API to access Claude, Titan, Llama, Mistral — no separate accounts needed per model.</p>
+        </div>
+        <div class="stack-item">
+          <div class="stack-left">
+            <span class="stack-name">Python + FastAPI</span>
+            <span class="stack-badge free">Free</span>
+          </div>
+          <p>The router backend — receives prompts, runs the classifier, picks a model, calls Bedrock, returns the response.</p>
+        </div>
+        <div class="stack-item">
+          <div class="stack-left">
+            <span class="stack-name">scikit-learn</span>
+            <span class="stack-badge free">Free</span>
+          </div>
+          <p>Lightweight ML classifier trained on labeled prompt-complexity pairs. Starts rule-based, upgrades to ML.</p>
+        </div>
+        <div class="stack-item">
+          <div class="stack-left">
+            <span class="stack-name">HTML / CSS / JS</span>
+            <span class="stack-badge free">Free</span>
+          </div>
+          <p>Simple frontend dashboard — shows routing decisions in real time, tracks cost savings visually.</p>
+        </div>
+        <div class="stack-item">
+          <div class="stack-left">
+            <span class="stack-name">AWS Lambda (optional)</span>
+            <span class="stack-badge aws">AWS</span>
+          </div>
+          <p>Deploy the router as a serverless function for production-ready, scalable execution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO PLAN -->
+  <section class="section" id="demo">
+    <div class="container">
+      <p class="section-tag"></p>
+      <h2 class="section-title">Demo</h2>
+      <p class="section-body">
+        The demo sends a mix of prompts live — judges can see each one get classified, routed,
+        and answered. A running cost counter shows savings vs always using the most expensive model.
+      </p>
+
+      <div class="demo-scenarios">
+        <div class="scenario">
+          <span class="scenario-num">1</span>
+          <div>
+            <strong>"What year did World War 2 end?"</strong>
+            <p>→ Routes to Titan. Answers in 0.3s. Cost: ~$0.0001</p>
+          </div>
+        </div>
+        <div class="scenario">
+          <span class="scenario-num">2</span>
+          <div>
+            <strong>"Write a React component for a login form"</strong>
+            <p>→ Routes to Claude Haiku. Clean code output. Cost: ~$0.001</p>
+          </div>
+        </div>
+        <div class="scenario">
+          <span class="scenario-num">3</span>
+          <div>
+            <strong>"Compare distributed systems consistency models with real-world examples"</strong>
+            <p>→ Routes to Claude Sonnet. Thorough, nuanced answer. Cost: ~$0.01</p>
+          </div>
+        </div>
+        <div class="scenario">
+          <span class="scenario-num">4</span>
+          <div>
+            <strong>Cost savings summary shown live</strong>
+            <p>→ If all 3 had gone to Sonnet: ~$0.03. Actual cost: ~$0.011. Saved: ~63%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Intelligent Prompt Router — Hack'A'War</span>
+      <a href="index.html">← Back to home</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligent Prompt Router</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Fraunces:wght@300;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <span class="nav-logo">PromptRouter</span>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#impact">Impact</a>
+        <a href="detail.html" class="nav-cta">Deep Dive →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <p class="hero-tag"> · Intelligent Systems</p>
+      <h1 class="hero-title">Send every prompt<br>to the <em>right</em> model.</h1>
+      <p class="hero-sub">
+        Most teams using multiple LLMs just guess which model to call.
+        We built a classifier that does it automatically — cutting costs by up to 50%
+        without sacrificing quality.
+      </p>
+      <div class="hero-actions">
+        <a href="detail.html" class="btn-primary">See how it works</a>
+        <a href="#impact" class="btn-ghost">Why it matters</a>
+      </div>
+
+      <!-- LIVE DEMO WIDGET -->
+      <div class="demo-box">
+        <p class="demo-label">Try the classifier — type any prompt</p>
+        <div class="demo-input-row">
+          <input type="text" id="demoInput" placeholder="e.g. Write a Python sorting algorithm..." />
+          <button onclick="classifyDemo()">Route it</button>
+        </div>
+        <div id="demoResult" class="demo-result hidden">
+          <div class="result-row">
+            <span class="result-key">Task Type</span>
+            <span class="result-val" id="resType">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-key">Model Selected</span>
+            <span class="result-val" id="resModel">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-key">Reason</span>
+            <span class="result-val" id="resReason">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-key">Est. Cost Saved</span>
+            <span class="result-val green" id="resSaving">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-strip">
+    <div class="stat-item">
+      <span class="stat-num">40–60%</span>
+      <span class="stat-desc">of LLM spend goes to over-qualified models</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">50%+</span>
+      <span class="stat-desc">cost reduction with intelligent routing</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">0</span>
+      <span class="stat-desc">quality degradation on simple tasks</span>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <p class="section-tag"></p>
+      <h2 class="section-title">Four steps.<br>Happens in milliseconds.</h2>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Prompt comes in</h3>
+          <p>Any user query hits the router first — before touching any LLM.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Classifier runs</h3>
+          <p>We score it on complexity, domain, token count, and task type.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Model picked</h3>
+          <p>Fast, Balanced, or Powerful tier is assigned automatically.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <h3>Savings logged</h3>
+          <p>Every routing decision is tracked with cost delta vs the expensive path.</p>
+        </div>
+      </div>
+
+      <div class="cta-center">
+        <a href="detail.html" class="btn-primary">Full technical breakdown →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="section dark-section" id="impact">
+    <div class="container">
+      <p class="section-tag light"></p> 
+      <h2 class="section-title light">This isn't a nice-to-have.<br>It's money left on the table.</h2>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <h4>The problem today</h4>
+          <p>Companies running LLM workloads at scale route everything to their most capable — and most expensive — model by default. No one has time to manually triage every prompt.</p>
+        </div>
+        <div class="impact-card">
+          <h4>What changes with routing</h4>
+          <p>Simple Q&A goes to a fast, cheap model. Complex reasoning gets the big model. Code generation hits a specialized one. Quality stays the same. Bill drops dramatically.</p>
+        </div>
+        <div class="impact-card">
+          <h4>Who needs this</h4>
+          <p>Any team calling LLMs at scale — customer support tools, internal copilots, research platforms, dev tools. The bigger the volume, the bigger the savings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWS CALLOUT -->
+  <section class="section" id="aws">
+    <div class="container">
+      <p class="section-tag"></p>
+      <h2 class="section-title">Powered by AWS</h2>
+      <p class="section-body">
+        We're using <strong>Amazon Bedrock</strong> to access a pool of models — Claude, Titan, Llama, Mistral —
+        through a single unified API. The router sits in front of Bedrock and decides which model each
+        prompt deserves. No vendor lock-in, no model switching pain.
+      </p>
+      <div class="aws-tags">
+        <span class="aws-tag">Amazon Bedrock</span>
+        <span class="aws-tag">AWS Lambda</span>
+        <span class="aws-tag">Claude (Anthropic)</span>
+        <span class="aws-tag">Llama 3</span>
+        <span class="aws-tag">Mistral</span>
+        <span class="aws-tag">Titan</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Intelligent Prompt Router — Hack'A'War</span>
+      <a href="detail.html">Detail page →</a>
+    </div>
+  </footer>
+
+  <script src="js/classifier.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
