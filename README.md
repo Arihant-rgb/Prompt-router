@@ -37,7 +37,7 @@ prompt-router/
 No build tools, no npm install, nothing to configure. Just open the files.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/prompt-router.git
+git clone https://github.com/Arihant-rgb/prompt-router.git
 cd prompt-router
 # Open index.html in your browser
 ```
@@ -59,7 +59,7 @@ python -m http.server 8000
 1. Push this repo to GitHub
 2. Go to Settings → Pages
 3. Set source to `main` branch, `/ (root)` folder
-4. Your site will be live at `https://YOUR_USERNAME.github.io/prompt-router`
+4. Your site will be live at `https://Arihant-rgb.github.io/prompt-router`
 
 Takes about 2 minutes.
 
